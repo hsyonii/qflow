@@ -279,10 +279,4 @@ React 공정 모니터링 화면의 LOT 입력칸 위에 현재 대기·진행 L
 
 ## 검증
 
-```powershell
-.\gradlew.bat verifySimulationApi --offline
-```
-
-위 명령은 `springproject.SimulationApiCheck` 테스트 클래스가 있을 때 사용할 수 있습니다.
-현재 `src/test`에는 해당 소스가 없어 이 명령만으로 전체 흐름 검증이 실행되지는 않습니다.
 설정값·Controller·DB를 연결한 통합 검증과, 난수 생성·확률·중량 관계 검증은 구분해야 합니다.

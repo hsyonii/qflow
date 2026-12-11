@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import Chart from "chart.js/auto";
-import axios from "axios";
+import { api } from "../api/manufacturingApi.js";
 import "../css/report.css";
 
 // ==========================================
@@ -185,7 +185,7 @@ export default function ReportPage() {
             if (type === "시간별") groupBy = "hourly";
             if (type === "LOT별") groupBy = "lot";
 
-            const response = await axios.get("http://localhost:8080/mask/filling-packagings/summary", {
+            const response = await api.get("http://localhost:8080/mask/filling-packagings/summary", {
                 params: { groupBy, startDate: start, endDate: end },
             });
 

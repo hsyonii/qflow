@@ -44,6 +44,9 @@ dependencies { // start.spring.io
 	// 8.
 	implementation 'org.springframework.security:spring-security-crypto'
 
+	testImplementation 'org.junit.jupiter:junit-jupiter'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
 
 }
 
@@ -56,13 +59,5 @@ tasks.register('verifyAccessPolicy', JavaExec) {
     dependsOn tasks.named('testClasses')
     classpath = sourceSets.test.runtimeClasspath
     mainClass = 'springproject.AccessPolicyCheck'
-    jvmArgs '-Dfile.encoding=UTF-8'
-}
-
-// 실제 DB를 변경하지 않는 생성기 REST 계약 테스트
-tasks.register('verifySimulationApi', JavaExec) {
-    dependsOn tasks.named('testClasses')
-    classpath = sourceSets.test.runtimeClasspath
-    mainClass = 'springproject.SimulationApiCheck'
     jvmArgs '-Dfile.encoding=UTF-8'
 }

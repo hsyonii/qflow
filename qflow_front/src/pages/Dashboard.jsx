@@ -1,5 +1,6 @@
 import { useEffect, useState, useCallback, useMemo } from "react";
-import axios from "axios";
+import { isCancel } from "axios";
+import { api } from "../api/manufacturingApi.js";
 import { Link } from "react-router-dom";
 import {
     Chart as ChartJS,
@@ -119,7 +120,7 @@ export default function Dashboard() {
         try {
             let res;
             if (option === "recentLot") {
-                res = await axios.get(`${API_URL}/mask/filling-packagings/summary`, {
+                res = await api.get(`${API_URL}/mask/filling-packagings/summary`, {
                     signal,
                     params: { groupBy: "recent5" }
                 });
@@ -129,7 +130,7 @@ export default function Dashboard() {
                     setChartLoading(false);
                     return;
                 }
-                res = await axios.get(`${API_URL}/mask/filling-packagings/summary`, {
+                res = await api.get(`${API_URL}/mask/filling-packagings/summary`, {
                     signal,
                     params: { groupBy: "15min", batchId }
                 });
@@ -144,7 +145,7 @@ export default function Dashboard() {
                 : [];
             setChartRows(rows);
         } catch (err) {
-            if (!axios.isCancel(err) && !signal?.aborted) {
+            if (!isCancel(err) && !signal?.aborted) {
                 setChartError(
                     err.response
                         ? `차트 조회 실패: HTTP ${err.response.status}`
@@ -173,11 +174,11 @@ export default function Dashboard() {
             try {
                 // 1. 최신 LOT 조회 및 최근 5개 LOT 목록 조회 동시 호출
                 const [batchResponse, recentLotsResponse] = await Promise.all([
-                    axios.get(`${API_URL}/mask/batches`, {
+                    api.get(`${API_URL}/mask/batches`, {
                         signal: controller.signal,
                         params: { page: 0, size: 1, sort: "batchId,desc" }
                     }),
-                    axios.get(`${API_URL}/mask/batches`, {
+                    api.get(`${API_URL}/mask/batches`, {
                         signal: controller.signal,
                         params: { page: 0, size: 5,  status: "완료", sort: "batchId,desc" }
                     })
@@ -202,11 +203,11 @@ export default function Dashboard() {
 
                 // 2. KPI 통계, 최신 LOT 알람(기존 search API에 batchId 전달), 차트 데이터 병렬 호출
                 const [statsResponse, anomalyResponse] = await Promise.all([
-                    axios.get(`${API_URL}/mask/filling-packagings/dashboard-stats`, {
+                    api.get(`${API_URL}/mask/filling-packagings/dashboard-stats`, {
                         signal: controller.signal,
                         params: { batchId }
                     }),
-                    axios.get(`${API_URL}/mask/anomaly-events`, {
+                    api.get(`${API_URL}/mask/anomaly-events`, {
                         withCredentials: true,
                         signal: controller.signal,
                         params: { batchId }

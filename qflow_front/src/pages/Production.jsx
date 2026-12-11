@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import axios from "axios";
+import { api } from "../api/manufacturingApi.js";
 
 import ManufacturingRecords from "../component/ManufacturingRecords";
 
@@ -141,7 +141,7 @@ function LotDetailModal({ batchId, onClose, onUpdated }) {
         };
 
         try {
-            await axios.put(
+            await api.put(
                 `${API_URL}/mask/batches/${encodeURIComponent(batchId)}`,
                 updateData
             );
@@ -183,7 +183,7 @@ function LotDetailModal({ batchId, onClose, onUpdated }) {
             setDetail(null);
 
             try {
-                const response = await axios.get(
+                const response = await api.get(
                     `${API_URL}/mask/batches/${encodeURIComponent(batchId)}`,
                     { signal: controller.signal }
                 );
@@ -519,7 +519,7 @@ function LotDetailModal({ batchId, onClose, onUpdated }) {
                 setBatches([]);
 
             try {
-                const response = await axios.get(
+                const response = await api.get(
                     `${API_URL}/mask/batches`,
                     {
                         signal: controller.signal,
@@ -665,7 +665,7 @@ function LotDetailModal({ batchId, onClose, onUpdated }) {
         };
 
         try {
-            await axios.post(`${API_URL}/mask/batches`, lotData);
+            await api.post(`${API_URL}/mask/batches`, lotData);
 
             alert("LOT 등록이 완료되었습니다.");
 

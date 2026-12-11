@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import { api } from "../api/manufacturingApi.js";
 import "../css/system.css";
 
 const API = "http://localhost:8080/mask/anomaly-rules";
@@ -47,13 +47,13 @@ export default function SystemPage() {
 
   const load = async () => {
     setLoading(true);
-    try { setRules((await axios.get(API)).data); return true; }
+    try { setRules((await api.get(API)).data); return true; }
     catch (e) { setError(errorMessage(e)); return false; }
     finally { setLoading(false); }
   };
   useEffect(() => {
     const controller = new AbortController();
-    axios.get(API, { signal: controller.signal })
+    api.get(API, { signal: controller.signal })
       .then(response => { if (!controller.signal.aborted) setRules(response.data); })
       .catch(e => { if (!controller.signal.aborted) setError(errorMessage(e)); })
       .finally(() => { if (!controller.signal.aborted) setLoading(false); });
@@ -85,8 +85,8 @@ export default function SystemPage() {
     const payload = { ...form, durationSeconds: Number(form.durationSeconds), statusValue: form.statusValue.trim() || null };
     numericFields.forEach(key => { payload[key] = form[key] === "" ? null : Number(form[key]); });
     try {
-      if (editingId !== null) await axios.put(API + "/" + editingId, payload);
-      else await axios.post(API, payload);
+      if (editingId !== null) await api.put(API + "/" + editingId, payload);
+      else await api.post(API, payload);
       reset();
       const loaded = await load();
       setMessage(loaded ? (editingId === null ? "규칙을 저장했습니다." : "수정본을 새 이력으로 저장하고 이전 규칙을 비활성화했습니다.") : "저장은 완료했지만 목록을 새로 불러오지 못했습니다.");
@@ -95,7 +95,7 @@ export default function SystemPage() {
   };
   const toggle = async id => {
     setSaving(true); setError(""); setMessage("");
-    try { await axios.put(API + "/" + id + "/change"); await load(); }
+    try { await api.put(API + "/" + id + "/change"); await load(); }
     catch (e) { setError(errorMessage(e)); }
     finally { setSaving(false); }
   };

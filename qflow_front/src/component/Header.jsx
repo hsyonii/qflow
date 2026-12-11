@@ -27,6 +27,7 @@ export default function Header({ onToggleSidebar }) {
       // 백엔드 로그아웃 API 호출 (세션 무효화)
       await fetch("http://localhost:8080/mask/users/logout", {
         method: "POST",
+        credentials: "include",
       });
     } catch (error) {
       console.error("로그아웃 통신 오류:", error);

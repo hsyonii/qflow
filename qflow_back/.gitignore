@@ -38,3 +38,6 @@ out/
 
 ## data_mask.sql git push무시
 src/main/resources/sql/data_mask.sql
+
+hs_err_pid*.log
+replay_pid*.log

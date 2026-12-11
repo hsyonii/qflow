@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import axios from "axios";
+import { api } from "../api/manufacturingApi.js";
 
 import {
     loadBulkPage,
@@ -235,7 +235,7 @@ function QualityDetail({ config, id, onClose }) {
             setDetail(null);
 
             try {
-                const response = await axios.get(
+                const response = await api.get(
                     `${BASE_URL}${config.path}/${encodeURIComponent(id)}`,
                     { signal: controller.signal }
                 );
@@ -351,7 +351,7 @@ function DefectEditModal({ config, id, onClose, onUpdated }) {
             setError("");
 
             try {
-                const response = await axios.get(
+                const response = await api.get(
                     `${BASE_URL}${config.path}/${encodeURIComponent(id)}`,
                     { signal: controller.signal }
                 );
@@ -412,7 +412,7 @@ function DefectEditModal({ config, id, onClose, onUpdated }) {
                   };
 
             // 💡 PUT -> PATCH로 변경
-            await axios.patch(endpoint, body);
+            await api.patch(endpoint, body);
 
             alert("성공적으로 변경되었습니다.");
             onUpdated();
@@ -452,7 +452,7 @@ function DefectEditModal({ config, id, onClose, onUpdated }) {
                     vision_inspection_status: detail?.vision_inspection_status || null
                   };
 
-            await axios.patch(endpoint, body);
+            await api.patch(endpoint, body);
 
             alert("초기화가 완료되었습니다.");
             onUpdated();

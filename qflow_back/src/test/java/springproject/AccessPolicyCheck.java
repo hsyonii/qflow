@@ -75,6 +75,11 @@ public class AccessPolicyCheck {
         checks++;
     }
 
+    @org.junit.jupiter.api.Test
+    void verifiesAccessPolicy() throws Exception {
+        main(new String[0]);
+    }
+
     public static void main(String[] args) throws Exception {
         for (int i=0; i<ROLES.length; i++) users.put(i+1, Users_Entity.builder().userId(i+1).userName("manager"+(i+1)).role(ROLES[i]).isActive(true).build());
         Users_Repository userRepo = proxy(Users_Repository.class, (p,m,a) -> m.getName().equals("findById") ? Optional.ofNullable(users.get(a[0])) : null);

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import DetailModal from "./DetailModal";
 import "../css/detailModal.css";
-import axios from "axios";
+import { api } from "../api/manufacturingApi.js";
 
 import {
     dataTypes,
@@ -224,7 +224,7 @@ function RecordsContent({ type, batchId }) {
         };
 
         try{
-            await axios.post(
+            await api.post(
                 "http://localhost:8080/mask/material-dispensing",
                 createData
             );
@@ -493,7 +493,7 @@ function RecordsContent({ type, batchId }) {
         status: materialEditForm.status
     };
         try {
-        await axios.put(
+        await api.put(
             `http://localhost:8080/mask/material-dispensing/${encodeURIComponent(dispenseId)}`,
             updateData
         );
@@ -530,7 +530,7 @@ function RecordsContent({ type, batchId }) {
         if (!confirmed) return;
 
         try {
-            await axios.delete(
+            await api.delete(
                 `http://localhost:8080/mask/material-dispensing/${encodeURIComponent(dispenseId)}`
             );
 
