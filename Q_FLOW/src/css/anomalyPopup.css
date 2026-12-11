@@ -1,0 +1,520 @@
+
+/* 이상 알림 팝업 배경 */
+.anomaly-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+/* 이상 알림 팝업 */
+.anomaly-popup {
+    background: white;
+    width: 440px;
+    max-width: 90%;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    border-top: 5px solid #dc3545;
+}
+
+/* 제목 */
+.anomaly-popup h3 {
+    margin: 0 0 20px;
+    color: #dc3545;
+    font-size: 20px;
+}
+
+/* 상세정보 */
+.anomaly-popup p {
+    margin: 10px 0;
+    font-size: 14px;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* 확인 버튼 */
+.anomaly-popup button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.anomaly-popup button:hover {
+    background: #b52a37;
+}
+
+/* 확인 처리 버튼 */
+.anomaly-popup button {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+}
+
+/* 이상 팝업 확인 버튼 */
+.anomaly-popup button.anomaly-confirm-btn {
+    background-color: #dc3545 !important;
+    color: #ffffff !important;
+    border: none !important;
+}
+
+/* 마우스를 올렸을 때 */
+.anomaly-popup button.anomaly-confirm-btn:hover {
+    background-color: #b52a37 !important;
+    color: #ffffff !important;
+    border: none !important;
+}
+
+/* 조치 유형 라디오 버튼 목록 */
+.anomaly-popup .anomaly-action-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+/* 각 조치 유형 */
+.anomaly-popup .anomaly-radio-option {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin: 0;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+/* 라디오 버튼 */
+.anomaly-popup .anomaly-radio-option input[type="radio"] {
+    position: static;
+    display: inline-block;
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    margin: 0;
+    padding: 0;
+    accent-color: #dc3545;
+    cursor: pointer;
+}
+
+/* 라디오 버튼 텍스트 */
+.anomaly-popup .anomaly-radio-option span {
+    flex: 1;
+    color: #374151;
+}
+
+/* 입력 항목 세로 정렬 */
+.anomaly-popup .anomaly-form-field {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+    width: 100%;
+}
+
+/* 구역 제목 */
+.anomaly-popup .anomaly-section-title {
+    margin: 18px 0 10px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 14px;
+    font-weight: 700;
+    color: #374151;
+}
+
+/* 기본정보 정렬 */
+.anomaly-popup .anomaly-info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 8px 0;
+    font-size: 13px;
+}
+
+.anomaly-popup .anomaly-info-row span {
+    flex-shrink: 0;
+    color: #6b7280;
+    font-weight: 400;
+}
+
+.anomaly-popup .anomaly-info-row strong {
+    color: #111827;
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* 측정값 카드 2열 */
+.anomaly-popup .anomaly-value-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.anomaly-popup .anomaly-value-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 10px;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+.anomaly-popup .anomaly-value-card span {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.anomaly-popup .anomaly-value-card strong {
+    font-size: 19px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.anomaly-popup .anomaly-value-card .anomaly-danger-value {
+    color: #dc3545;
+}
+
+/* 이상 메시지 */
+.anomaly-popup .anomaly-message {
+    margin-top: 16px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #fff1f2;
+    color: #be123c;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.anomaly-popup .anomaly-message strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.anomaly-popup .anomaly-message p {
+    margin: 0;
+    color: #be123c;
+    font-size: 13px;
+}
+
+/* 관리자 조치 섹션 */
+.anomaly-popup .anomaly-action-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.anomaly-popup .anomaly-action-form h4 {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #374151;
+}
+
+/* 입력 필드 */
+.anomaly-popup .anomaly-form-field {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+}
+
+.anomaly-popup .anomaly-form-field > label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.anomaly-popup .anomaly-form-field > input,
+.anomaly-popup .anomaly-form-field > textarea {
+    display: block;
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #fff;
+    color: #111827;
+    font-size: 13px;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.anomaly-popup .anomaly-form-field > input:focus,
+.anomaly-popup .anomaly-form-field > textarea:focus {
+    outline: none;
+    border-color: #c7444d;
+    box-shadow: 0 0 0 2px rgba(199,68,77,0.12);
+}
+
+/* 조치 유형 2열 카드 */
+.anomaly-popup .anomaly-action-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+}
+
+.anomaly-popup label.anomaly-action-card {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 44px;
+    margin: 0;
+    padding: 10px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    box-sizing: border-box;
+    font-size: 12px;
+    font-weight: 400;
+    color: #374151;
+}
+
+.anomaly-popup label.anomaly-action-card.selected {
+    border-color: #c7444d;
+    background: #fff1f2;
+    color: #b91c1c;
+}
+
+.anomaly-popup .anomaly-action-card input[type="radio"] {
+    position: static;
+    display: block;
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    margin: 0;
+    padding: 0;
+    accent-color: #c7444d;
+}
+
+.anomaly-popup .anomaly-action-card span {
+    min-width: 0;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* 입력창 크기 */
+.anomaly-popup .anomaly-form-field textarea {
+    min-height: 70px;
+    resize: vertical;
+}
+/* 팝업 위치 및 스크롤 */
+
+.anomaly-popup {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: 9999;
+    width: 380px;
+    max-width: calc(100vw - 40px);
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+/* 팝업 제목 및 심각도 배지 */
+
+.anomaly-popup .anomaly-popup-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.anomaly-popup .anomaly-popup-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* 심각도 배지 공통 */
+.anomaly-popup .anomaly-popup-header .anomaly-level {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-width: 48px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    box-sizing: border-box;
+}
+
+/* 심각 CRITICAL - 빨간색 */
+
+.anomaly-popup.critical {
+    border-top: 5px solid #dc3545;
+}
+
+.anomaly-popup.critical .anomaly-popup-header h3 {
+    color: #dc3545;
+}
+
+.anomaly-popup .anomaly-popup-header .anomaly-level.critical {
+    background-color: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fca5a5;
+}
+
+.anomaly-popup.critical .anomaly-value-card .anomaly-danger-value {
+    color: #dc3545;
+}
+
+/* 주의 WARNING - 주황색 */
+
+.anomaly-popup.warning {
+    border-top: 5px solid #f59e0b;
+}
+
+.anomaly-popup.warning .anomaly-popup-header h3 {
+    color: #d97706;
+}
+
+.anomaly-popup .anomaly-popup-header .anomaly-level.warning {
+    background-color: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+}
+
+.anomaly-popup.warning .anomaly-value-card .anomaly-danger-value {
+    color: #d97706;
+}
+
+.anomaly-popup.warning .anomaly-message {
+    background-color: #fffbeb;
+    color: #92400e;
+}
+
+.anomaly-popup.warning .anomaly-message p {
+    color: #92400e;
+}
+
+/* 정상 NORMAL - 초록색 */
+
+.anomaly-popup.normal {
+    border-top: 5px solid #22c55e;
+}
+
+.anomaly-popup.normal .anomaly-popup-header h3 {
+    color: #15803d;
+}
+
+.anomaly-popup .anomaly-popup-header .anomaly-level.normal {
+    background-color: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+}
+
+.anomaly-popup.normal .anomaly-value-card .anomaly-danger-value {
+    color: #15803d;
+}
+
+.anomaly-popup.normal .anomaly-message {
+    background-color: #f0fdf4;
+    color: #166534;
+}
+
+.anomaly-popup.normal .anomaly-message p {
+    color: #166534;
+}
+/* ========================================
+   여러 이상치 알림 목록
+======================================== */
+
+/* 기존 팝업 아래에 표시되는 알림 목록 */
+.anomaly-notification-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid #e5e7eb;
+}
+
+/* 접힌 알림 카드 */
+.anomaly-popup .anomaly-notification-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    margin: 0;
+    padding: 12px;
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    color: #374151;
+    cursor: pointer;
+    text-align: left;
+    box-sizing: border-box;
+}
+
+/* 알림 카드 마우스 오버 */
+.anomaly-popup .anomaly-notification-card:hover {
+    background: #f1f5f9;
+}
+
+/* 알림 제목 및 정보 */
+.anomaly-notification-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.anomaly-notification-info strong {
+    font-size: 13px;
+    color: #111827;
+}
+
+.anomaly-notification-info span {
+    font-size: 11px;
+    color: #6b7280;
+}
+
+/* 알림 심각도 */
+.anomaly-notification-level {
+    flex-shrink: 0;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.anomaly-notification-level.critical {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.anomaly-notification-level.warning {
+    background: #fef3c7;
+    color: #92400e;
+}

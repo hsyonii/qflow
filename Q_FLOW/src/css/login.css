@@ -1,0 +1,47 @@
+.login_box{
+    border: 1px solid #e1e7f0;
+    border-radius: 25px;
+    margin:  50px auto;
+    width: 500px;
+    height: 800px;
+    background-color: white;
+    padding: 40px;
+}
+
+.login_input_box{
+    margin: 30px auto;
+    text-align: center;
+}
+
+.login_input_box>input{
+    height: 55px; width: 300px;
+    margin: 15px 0;
+    font-size: 15px;
+    padding: 15px;
+}
+.logo{
+    display: block;
+    width: 300px;
+    margin: 0 auto;
+}
+
+.login_box_comment{
+    margin-bottom: 65px;
+    padding: 0 auto;
+    text-align: center;
+    font-weight: bolder;
+}
+
+.login_button{
+    background-color: #1d4ed8;
+    margin-top: 45px;
+    height: 50px;
+    width: 200px;
+    color: white;
+    font-size: 15px;
+}
+
+.login_button:hover {
+    background-color: white; /* 마우스 올렸을 때 배경색 (파란색) */
+    color: #1d4ed8;           /* 마우스 올렸을 때 글자색을 흰색으로 하고 싶다면 */
+}

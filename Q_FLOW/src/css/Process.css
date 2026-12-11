@@ -1,0 +1,550 @@
+.pm-page {
+    color: #18304f;
+    min-width: 0;
+    padding: 24px;
+    background: #f3f6fb;
+}
+
+.pm-page *,
+.pm-dialog * {
+    box-sizing: border-box;
+}
+
+.pm-page h1 {
+    font-size: 28px;
+    margin: 0 0 8px;
+    color: #102440;
+}
+
+.pm-page h2,
+.pm-dialog h2 {
+    font-size: 18px;
+    margin: 0;
+}
+
+.pm-page p {
+    line-height: 1.6;
+}
+
+.pm-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.pm-heading p {
+    margin: 0;
+    color: #738399;
+}
+
+/* 공통 버튼 */
+.pm-page button,
+.pm-dialog button,
+.pm-page .pm-actions a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 16px;
+    border: 1px solid #d2deed;
+    border-radius: 8px;
+    background: white;
+    color: #2455a0;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.pm-page button:hover,
+.pm-dialog button:hover {
+    background: #edf4ff;
+}
+
+.pm-page button:disabled,
+.pm-dialog button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.pm-page button.pm-primary,
+.pm-dialog button.pm-primary {
+    background: #2563eb;
+    color: white;
+    border-color: #2563eb;
+}
+
+.pm-page button.pm-primary:hover,
+.pm-dialog button.pm-primary:hover {
+    background: #1d4ed8;
+}
+
+.pm-page :focus-visible,
+.pm-dialog :focus-visible {
+    outline: 3px solid #8eb6ff;
+    outline-offset: 2px;
+}
+
+/* 입력 */
+.pm-page input,
+.pm-page select,
+.pm-dialog select,
+.pm-dialog textarea {
+    max-width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    color: #233a59;
+    border: 1px solid #cfdbeb;
+    border-radius: 8px;
+    background: white;
+    font: inherit;
+}
+
+.pm-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 18px 0;
+}
+
+/* 공통 카드 */
+.pm-card {
+    padding: 22px;
+    border: 1px solid #dfe7f1;
+    border-radius: 12px;
+    background: white;
+    margin-bottom: 20px;
+    min-width: 0;
+}
+
+.pm-card h2 small {
+    font-size: 12px;
+    font-weight: normal;
+    color: #7c8ba0;
+    margin-left: 8px;
+}
+
+/* LOT 선택 */
+.pm-selector {
+    display: flex;
+    gap: 18px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+.pm-selector > .pm-field {
+    flex: 1 1 280px;
+    margin: 0;
+}
+
+.pm-selector small {
+    display: block;
+    margin-bottom: 10px;
+    color: #7b8aa0;
+}
+
+.pm-product {
+    flex: 1 1 220px;
+}
+
+/* 공정 흐름도 */
+.pm-flow {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px;
+    margin: 20px 0;
+}
+
+.pm-step {
+    position: relative;
+    min-width: 0;
+    padding: 18px 14px;
+    border: 1px solid #dce5f0;
+    border-radius: 10px;
+    background: linear-gradient(145deg, #f0f5fc, #ffffff);
+}
+
+.pm-step:not(:last-child)::after {
+    content: "›";
+    position: absolute;
+    right: -15px;
+    top: 35%;
+    color: #93a9c8;
+    font-size: 27px;
+}
+
+.pm-step h2 {
+    font-size: 16px;
+    margin-bottom: 14px;
+}
+
+.pm-step-active {
+    border-color: #4582f0;
+    background: #edf4ff;
+    box-shadow: 0 0 0 2px #e0ebff;
+}
+
+.pm-step dl {
+    margin-bottom: 0;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.pm-step dt {
+    margin-top: 8px;
+    color: #7c8aa0;
+}
+
+.pm-step dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.pm-wait {
+    display: block;
+    margin-top: 8px;
+    color: #d52e3c;
+    font-size: 12px;
+}
+
+/* 상태 색상 */
+.pm-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.pm-green {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.pm-blue {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.pm-yellow {
+    background: #fef3c7;
+    color: #996900;
+}
+
+.pm-red {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.pm-gray {
+    background: #eaf0f6;
+    color: #66768d;
+}
+
+/* 진행 안내 */
+.pm-banner {
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 18px;
+    border: 1px solid #ccdffb;
+    border-radius: 10px;
+    background: #eaf2ff;
+    margin-bottom: 20px;
+}
+
+.pm-banner-alert {
+    background: #fff0f1;
+    border-color: #ffc9ce;
+    color: #b92538;
+}
+
+.pm-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.pm-muted {
+    color: #78899f;
+    font-size: 13px;
+}
+
+.pm-notice {
+    padding: 14px 18px;
+    color: #1d5d45;
+    background: #e8f9ee;
+    border-radius: 8px;
+}
+
+.pm-error {
+    padding: 14px 18px;
+    color: #b32635;
+    background: #fff0f1;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+/* 센서 */
+.pm-sensor-heading {
+    margin-top: 26px;
+}
+
+.pm-sensor-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.pm-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.pm-metrics > div {
+    background: #f4f7fc;
+    border: 1px solid #e5edf8;
+    border-radius: 10px;
+    padding: 18px 10px;
+}
+
+.pm-metrics span {
+    display: block;
+    font-size: 13px;
+}
+
+.pm-metrics strong {
+    display: block;
+    font-size: 25px;
+    margin: 20px 0 5px;
+    overflow-wrap: anywhere;
+}
+
+.pm-metrics small {
+    color: #718299;
+}
+
+.pm-chart {
+    height: 240px;
+}
+
+/* 표 */
+.pm-table-wrap {
+    overflow: auto;
+    max-height: 420px;
+    margin-top: 18px;
+}
+
+.pm-page table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.pm-page th,
+.pm-page td {
+    text-align: left;
+    padding: 14px 12px;
+    border-bottom: 1px solid #e9eef6;
+    white-space: nowrap;
+}
+
+.pm-page th {
+    position: sticky;
+    top: 0;
+    background: #f1f5fc;
+    z-index: 1;
+}
+
+.pm-page tbody tr:hover {
+    background: #f7faff;
+}
+
+.pm-empty {
+    text-align: center;
+    color: #8190a5;
+    padding: 40px 12px;
+}
+
+/* 알람 팝업 */
+.pm-dialog {
+    width: min(460px, calc(100vw - 32px));
+    max-height: calc(100dvh - 40px);
+    overflow-y: auto;
+    padding: 24px;
+    border: 1px solid #c7d5e7;
+    border-radius: 14px;
+    color: #18304f;
+    box-shadow: 0 18px 70px #112b4d45;
+}
+
+.pm-dialog::backdrop {
+    background: #0b1b3333;
+}
+
+.pm-dialog .pm-heading button {
+    font-size: 24px;
+    padding: 2px 10px;
+}
+
+.pm-dialog .pm-actions {
+    justify-content: flex-end;
+    margin-top: 22px;
+}
+
+.pm-dialog textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.pm-alarm-info {
+    background: #fff5f5;
+    border: 1px solid #ffd8db;
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.pm-alarm-info > span + span {
+    margin-left: 10px;
+    font-size: 13px;
+}
+
+.pm-alarm-info dl {
+    display: grid;
+    grid-template-columns: 80px minmax(0, 1fr);
+    gap: 12px;
+    font-size: 13px;
+}
+
+.pm-alarm-info dt {
+    color: #7b879b;
+}
+
+.pm-alarm-info dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+/* 넓은 화면에서는 오른쪽 팝업 */
+@media (min-width: 1500px) {
+    .pm-dialog {
+        margin-right: 28px;
+    }
+}
+
+/* 반응형 */
+.pm-current-lot {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pm-current-lot code {
+    font-size: 13px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.pm-measurement-selectors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.pm-measurement-selectors label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+}
+
+.pm-measurement-selectors select {
+    max-width: 100%;
+}
+
+@media (max-width: 1250px) {
+    .pm-flow {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .pm-step::after {
+        display: none;
+    }
+
+    .pm-sensor-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .pm-page {
+        padding: 14px;
+    }
+
+    .pm-flow {
+        grid-template-columns: 1fr;
+    }
+
+    .pm-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pm-card {
+        padding: 16px;
+    }
+
+    .pm-page h1 {
+        font-size: 24px;
+    }
+}
+
+
+.pm-page .pm-actions .pm-discard-button {
+    background: #fff1f2;
+    border: 1px solid #fda4af;
+    color: #be123c;
+    font-weight: 600;
+}
+
+.pm-page .pm-actions .pm-discard-button:hover:not(:disabled) {
+    background: #ffe4e6;
+    border-color: #f43f5e;
+}
+
+.pm-page .pm-actions .pm-discard-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.pm-page .pm-table .pm-discard-button,
+.pm-page .pm-table-wrap .pm-discard-button {
+    padding: 8px 12px;
+    border: 1px solid #fda4af;
+    border-radius: 6px;
+    background: #fff1f2;
+    color: #be123c;
+    font: inherit;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.pm-page .pm-table-wrap .pm-discard-button:hover:not(:disabled) {
+    background: #ffe4e6;
+}
+
+.pm-page .pm-table-wrap .pm-discard-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
